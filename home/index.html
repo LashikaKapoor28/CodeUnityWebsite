@@ -1,54 +1,86 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="CodeUnity empowers underserved communities by providing free coding education, mentorship, and career pathways.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CodeUnity empowers underserved communities by providing free coding education, mentorship, and career pathways."
+    />
     <title>CodeUnity</title>
-    <link rel="icon" href="../shared/logo-transparent.png" type="image/png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="../shared/logo-transparent.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="preload"
+      href="../shared/fonts/libertinus-serif-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../shared/fonts/geist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../shared/editorial.css" />
   </head>
   <body data-page="home">
+    <aside class="sponsor-banner" aria-label="Sponsorship announcement">
+      <a href="../sponsors/index.html"
+        ><span
+          >We are pleased to announce <strong>MIT Beaver Works</strong> as our
+          official sponsor</span
+        ></a
+      >
+    </aside>
     <div id="site-shell-top"></div>
     <main class="page-gradient">
       <section class="home-hero">
         <div class="container home-hero-grid">
           <div class="hero-copy reveal">
-            <h1 class="home-title">CodeUnity</h1>
-            <p class="home-tagline">Code Together. Grow Together.</p>
-            <p class="home-intro">CodeUnity creates an environment where students collaborate fearlessly, experiment boldly, and solve real problems through inclusive coding education.</p>
+            <span class="eyebrow">CodeUnity</span>
+            <h1 class="home-title">Code Together.<br />Grow Together.</h1>
+            <p class="home-intro">
+              CodeUnity creates an environment where students collaborate
+              fearlessly, experiment boldly, and solve real problems through
+              inclusive coding education.
+            </p>
             <div class="hero-actions">
-              <a class="button primary hero-button" href="../programs/index.html">View Programs <span aria-hidden="true">→</span></a>
-              <a class="button outline hero-button" href="../contact/index.html">Contact Us <span aria-hidden="true">→</span></a>
+              <a
+                class="button primary hero-button"
+                href="../programs/index.html"
+                >View Programs</a
+              >
+              <a class="button outline hero-button" href="../about/index.html"
+                >About Us</a
+              >
             </div>
             <div class="state-row" aria-label="Current CodeUnity states">
-              <div class="state-bubbles">
-                <span>AK</span>
-                <span>FL</span>
-                <span>MA</span>
-                <span>MN</span>
-                <span>NJ</span>
-                <span>OH</span>
-                <span>WI</span>
-              </div>
               <p><strong>Seven states</strong> and growing</p>
             </div>
           </div>
           <div class="hero-visual reveal">
-            <div class="hero-photo image-rotator" data-image-rotator data-start-index="0">
-              <img class="is-active" src="../content/image/Who_we_are.jpg" width="1100" height="760" fetchpriority="high" alt="CodeUnity students and community members">
-              <img src="../content/image/IMG_6745%20-%20Megha%20Thakkar%20(2).jpeg" width="1100" height="760" alt="CodeUnity students and community members">
-            </div>
-            <div class="floating-card floating-card-top">
-              <span class="floating-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v12H4zM9 21h6M12 17v4M8 9l-2 2 2 2M16 9l2 2-2 2M14 8l-4 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <strong>Free coding bootcamps</strong>
-            </div>
-            <div class="floating-card floating-card-bottom">
-              <span class="floating-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 3 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-              <div>
-                <strong>$0</strong>
-                <p>Cost to students</p>
-              </div>
+            <div
+              class="hero-photo image-rotator"
+              data-image-rotator
+              data-start-index="0"
+            >
+              <img
+                class="is-active"
+                src="../content/image/Who_we_are.jpg"
+                width="1100"
+                height="760"
+                fetchpriority="high"
+                alt="CodeUnity students and community members"
+              />
+              <img
+                src="../content/image/IMG_6745%20-%20Megha%20Thakkar%20(2).jpeg"
+                width="1100"
+                height="760"
+                alt="CodeUnity students and community members"
+              />
             </div>
           </div>
         </div>
@@ -56,15 +88,40 @@
 
       <section class="section white">
         <div class="container split">
-          <div class="feature-photo image-rotator reveal" data-image-rotator data-start-index="1">
-            <img class="is-active" src="../content/image/IMG_6745%20-%20Megha%20Thakkar%20(2).jpeg" width="900" height="700" loading="lazy" alt="CodeUnity students and community members">
-            <img src="../content/image/20260825_102226%20-%20Aishwarya%20Ramakrishnan%20(1).jpg" width="900" height="700" loading="lazy" alt="CodeUnity students and community members">
+          <div
+            class="feature-photo image-rotator reveal"
+            data-image-rotator
+            data-start-index="1"
+          >
+            <img
+              class="is-active"
+              src="../content/image/IMG_6745%20-%20Megha%20Thakkar%20(2).jpeg"
+              width="900"
+              height="700"
+              loading="lazy"
+              alt="CodeUnity students and community members"
+            />
+            <img
+              src="../content/image/20260825_102226%20-%20Aishwarya%20Ramakrishnan%20(1).jpg"
+              width="900"
+              height="700"
+              loading="lazy"
+              alt="CodeUnity students and community members"
+            />
           </div>
           <div class="reveal">
             <span class="eyebrow">Who We Are</span>
             <h2>Breaking barriers in tech education</h2>
-            <p class="lead">As our world continues to evolve, so must our mindset. CodeUnity creates an environment where students collaborate fearlessly, experiment boldly, and solve real problems through inclusive coding education.</p>
-            <p class="lead">Through inclusivity, mentorship, and hands-on innovation, we transform curiosity into capability.</p>
+            <p class="lead">
+              As our world continues to evolve, so must our mindset. CodeUnity
+              creates an environment where students collaborate fearlessly,
+              experiment boldly, and solve real problems through inclusive
+              coding education.
+            </p>
+            <p class="lead">
+              Through inclusivity, mentorship, and hands-on innovation, we
+              transform curiosity into capability.
+            </p>
           </div>
         </div>
       </section>
@@ -74,12 +131,33 @@
           <div class="section-heading reveal">
             <span class="eyebrow">What We Do</span>
             <h2>Empowering students through action</h2>
-            <p class="lead">We create a learning environment where every student, regardless of background or identity, feels seen, supported, and capable.</p>
+            <p class="lead">
+              We create a learning environment where every student, regardless
+              of background or identity, feels seen, supported, and capable.
+            </p>
           </div>
           <div class="grid three">
-            <section class="card card-pad reveal"><div class="icon-badge">01</div><h3 class="mt-4">Student-Led Programs</h3><p>Engaging, mentor-driven initiatives that inspire collaboration and hands-on learning.</p></section>
-            <section class="card card-pad reveal"><div class="icon-badge">02</div><h3 class="mt-4">Online Learning</h3><p>Structured lessons, live sessions, coding projects, and personalized feedback.</p></section>
-            <section class="card card-pad reveal"><div class="icon-badge">03</div><h3 class="mt-4">Workshops & Events</h3><p>In-person sessions with schools, libraries, and community organizations.</p></section>
+            <section class="card card-pad reveal">
+              <h3 class="mt-4">Student-Led Programs</h3>
+              <p>
+                Engaging, mentor-driven initiatives that inspire collaboration
+                and hands-on learning.
+              </p>
+            </section>
+            <section class="card card-pad reveal">
+              <h3 class="mt-4">Online Learning</h3>
+              <p>
+                Structured lessons, live sessions, coding projects, and
+                personalized feedback.
+              </p>
+            </section>
+            <section class="card card-pad reveal">
+              <h3 class="mt-4">Workshops & Events</h3>
+              <p>
+                In-person sessions with schools, libraries, and community
+                organizations.
+              </p>
+            </section>
           </div>
         </div>
       </section>
@@ -89,11 +167,16 @@
           <div class="section-heading reveal">
             <span class="eyebrow">Student Message Board</span>
             <h2>Thank-you notes from our students</h2>
-            <p class="lead">Read what students appreciated about learning, creating, and growing with their CodeUnity mentors and classmates.</p>
+            <p class="lead">
+              Read what students appreciated about learning, creating, and
+              growing with their CodeUnity mentors and classmates.
+            </p>
           </div>
           <div class="grid three testimonial-grid" data-home-testimonials></div>
           <div class="testimonial-actions reveal">
-            <a class="button outline" href="../testimonials/index.html">See more student messages <span aria-hidden="true">→</span></a>
+            <a class="button outline" href="../testimonials/index.html"
+              >See more student messages <span aria-hidden="true">→</span></a
+            >
           </div>
         </div>
       </section>
@@ -103,31 +186,86 @@
           <div class="section-heading reveal">
             <span class="eyebrow">Our Reach</span>
             <h2>Growing together across communities</h2>
-            <p class="lead">Across seven U.S. states and three countries, we're building a community where every student can learn to code fearlessly and confidently.</p>
+            <p class="lead">
+              Across seven U.S. states and three countries, we're building a
+              community where every student can learn to code fearlessly and
+              confidently.
+            </p>
           </div>
           <div class="reach-grid mt-16">
-            <section class="reach-card reveal"><div class="reach-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><strong>100+</strong><span>Students Reached</span><p>Learning, creating, and growing with CodeUnity</p></section>
-            <section class="reach-card reveal"><div class="reach-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></div><strong>7</strong><span>States and Growing</span><p>AK, FL, MA, MN, NJ, OH, and WI</p></section>
-            <section class="reach-card reveal"><div class="reach-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong>3</strong><span>Countries</span><p>United States, India, and Thailand</p></section>
-            <section class="reach-card reveal"><div class="reach-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 3 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><strong>$0</strong><span>Student Cost</span><p>All CodeUnity courses are completely free</p></section>
+            <section class="reach-card reveal">
+              <strong>100+</strong><span>Students Reached</span>
+              <p>Learning, creating, and growing with CodeUnity</p>
+            </section>
+            <section class="reach-card reveal">
+              <strong>7</strong><span>States and Growing</span>
+              <p>AK, FL, MA, MN, NJ, OH, and WI</p>
+            </section>
+            <section class="reach-card reveal">
+              <strong>3</strong><span>Countries</span>
+              <p>United States, India, and Thailand</p>
+            </section>
+            <section class="reach-card reveal">
+              <strong>$0</strong><span>Student Cost</span>
+              <p>All CodeUnity courses are completely free</p>
+            </section>
           </div>
           <div class="quote reveal">
-            <blockquote>"We can't promise the world, but we can promise that no one will ever be left behind."</blockquote>
+            <blockquote>
+              "We can't promise the world, but we can promise that no one will
+              ever be left behind."
+            </blockquote>
             <cite>- CodeUnity Team</cite>
           </div>
         </div>
-      </section> 
+      </section>
 
       <section class="section white">
         <div class="container">
           <div class="section-heading reveal">
             <span class="eyebrow">Get Involved</span>
             <h2>Join the movement</h2>
-            <p class="lead">Help us expand our reach and impact. Whether you mentor students or partner with us, you are helping break barriers in tech education.</p>
+            <p class="lead">
+              Help us expand our reach and impact. Whether you mentor students
+              or partner with us, you are helping break barriers in tech
+              education.
+            </p>
           </div>
           <div class="grid two">
-            <section class="card card-pad involvement-card reveal"><span class="card-kicker">For Students</span><h3>Enroll as a Student</h3><p>Want to learn coding? Join one of our programs and start your journey.</p><div class="action-row"><a class="button primary" href="https://forms.gle/LGbbzjfVSJiERgML7" target="_blank" rel="noreferrer">Student Enrollment Form</a></div></section>
-            <section class="card card-pad involvement-card reveal"><span class="card-kicker">For Mentors</span><h3>Join Our Team</h3><p>Already know Python? Join CodeUnity as a positional officer or mentor.</p><div class="action-row"><a class="button teal" href="https://forms.gle/i4YVVrik8Y7SeXNp6" target="_blank" rel="noreferrer">Team Application Form</a></div></section>
+            <section class="card card-pad involvement-card reveal">
+              <span class="card-kicker">For Students</span>
+              <h3>Enroll as a Student</h3>
+              <p>
+                Want to learn coding? Join one of our programs and start your
+                journey.
+              </p>
+              <div class="action-row">
+                <a
+                  class="button primary"
+                  href="https://forms.gle/LGbbzjfVSJiERgML7"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Student Enrollment Form</a
+                >
+              </div>
+            </section>
+            <section class="card card-pad involvement-card reveal">
+              <span class="card-kicker">For Mentors</span>
+              <h3>Join Our Team</h3>
+              <p>
+                Already know Python? Join CodeUnity as a positional officer or
+                mentor.
+              </p>
+              <div class="action-row">
+                <a
+                  class="button teal"
+                  href="https://forms.gle/i4YVVrik8Y7SeXNp6"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Team Application Form</a
+                >
+              </div>
+            </section>
           </div>
         </div>
       </section>
