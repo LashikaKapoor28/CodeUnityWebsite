@@ -20,15 +20,20 @@ const faqs = [
     "We offer C.O.R.E, TurtleLab, and Stack, with another course in development, alongside workshops and mentorship.",
   ],
 ];
+
 const stack = document.querySelector("[data-about-faq]");
-if (stack)
+if (stack) {
   for (const [question, answer] of faqs) {
     const details = document.createElement("details");
     details.className = "about-faq-item";
+
     const summary = document.createElement("summary");
     summary.textContent = question;
+
     const text = document.createElement("p");
     text.textContent = answer;
+
     details.append(summary, text);
     stack.append(details);
   }
+}
