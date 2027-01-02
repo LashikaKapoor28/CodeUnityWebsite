@@ -10,6 +10,7 @@ const pages = [
   ["events", "Events", `${depth}events/index.html`],
   ["testimonials", "Testimonials", `${depth}testimonials/index.html`],
   ["about", "About Us", `${depth}about/index.html`],
+  ["team", "Team", `${depth}team/index.html`],
 ];
 
 const brandMark = `
@@ -70,6 +71,7 @@ if (bottomShell) {
               <li><a href="${depth}events/index.html">Events</a></li>
               <li><a href="${depth}sponsors/index.html">Sponsors</a></li>
               <li><a href="${depth}about/index.html">About Us</a></li>
+              <li><a href="${depth}team/index.html">Our Team</a></li>
               <li><a href="https://forms.gle/LGbbzjfVSJiERgML7" target="_blank" rel="noreferrer">Student Enrollment</a></li>
             </ul>
           </section>
@@ -188,5 +190,8 @@ const revealObserver = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
 
 window.addEventListener("scroll", updateNavState, { passive: true });
+window.matchMedia("(min-width: 1360px)").addEventListener("change", (event) => {
+  if (event.matches) closeMenu();
+});
 updateNavState();
 closeMenu();

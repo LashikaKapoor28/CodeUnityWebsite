@@ -11,7 +11,7 @@
 .home-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(500px, 1.08fr);
-  gap: 64px;
+  gap: 4rem;
   align-items: center;
 }
 
@@ -20,7 +20,7 @@
 }
 
 .home-title {
-  max-width: 560px;
+  max-width: 35rem;
   color: #0f172a;
   font-size: var(--home-title-size);
   line-height: 0.98;
@@ -39,7 +39,7 @@
 }
 
 .home-intro {
-  max-width: 590px;
+  max-width: 36.875rem;
   margin-top: 24px;
   color: #334155;
   font-size: clamp(1.08rem, 1.65vw, 1.3rem);
@@ -107,13 +107,13 @@
 
 .hero-visual {
   position: relative;
-  min-height: 500px;
+  min-height: calc(var(--hero-photo-height) + 40px);
 }
 
 .hero-photo {
   position: relative;
   z-index: 1;
-  min-height: 460px;
+  min-height: var(--hero-photo-height);
 }
 
 .hero-photo::before {
@@ -129,7 +129,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 460px;
+  height: var(--hero-photo-height);
   object-fit: cover;
   border-radius: 22px;
   box-shadow: 0 28px 70px rgb(15 23 42 / 0.16);
@@ -197,7 +197,7 @@
 .split {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 64px;
+  gap: 4rem;
   align-items: center;
 }
 
@@ -219,18 +219,18 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 400px;
+  height: var(--feature-photo-height);
   object-fit: cover;
   border-radius: 24px;
   box-shadow: var(--shadow);
 }
 
 .hero-photo.image-rotator {
-  height: 460px;
+  height: var(--hero-photo-height);
 }
 
 .feature-photo.image-rotator {
-  height: 400px;
+  height: var(--feature-photo-height);
 }
 
 .image-rotator > img {
@@ -420,7 +420,7 @@
 }
 
 .reach-grid {
-  width: min(1096px, 100%);
+  width: min(var(--feature-width), 100%);
   margin-left: auto;
   margin-right: auto;
   display: grid;
@@ -478,7 +478,7 @@
 }
 
 .quote {
-  width: min(1096px, 100%);
+  width: min(var(--feature-width), 100%);
   margin: 72px auto 0;
   padding: 42px 36px;
   border: 1px solid rgb(255 255 255 / 0.16);

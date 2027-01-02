@@ -9,7 +9,7 @@
 
 .program-card img {
   width: 100%;
-  height: 180px;
+  height: clamp(180px, calc(20vw - 108px), 320px);
   object-fit: cover;
 }
 
@@ -67,7 +67,7 @@
 }
 
 .program-placeholder-visual {
-  min-height: 180px;
+  min-height: clamp(180px, calc(20vw - 108px), 320px);
   display: grid;
   place-items: center;
   background:
@@ -84,7 +84,7 @@
 }
 
 .feature-strip {
-  max-width: 920px;
+  max-width: 57.5rem;
 }
 
 .feature-card {

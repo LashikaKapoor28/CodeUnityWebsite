@@ -1,7 +1,7 @@
 @import url("../shared/styles.css");
 
 .sponsor-card {
-  width: min(1040px, 100%);
+  width: min(var(--sponsor-width), 100%);
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);

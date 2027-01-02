@@ -17,13 +17,13 @@
 }
 
 .testimonial-hero h1 {
-  max-width: 760px;
+  max-width: 47.5rem;
   font-size: clamp(3rem, 5.8vw, 5.2rem);
   line-height: 1;
 }
 
 .testimonial-hero .lead {
-  max-width: 680px;
+  max-width: 42.5rem;
 }
 
 .story-total {
@@ -93,7 +93,7 @@
 .story-collage {
   position: relative;
   isolation: isolate;
-  max-width: 1080px;
+  max-width: var(--project-list-width);
   margin: 0 auto;
   padding: clamp(42px, 5vw, 58px) clamp(18px, 3vw, 34px) clamp(52px, 6vw, 78px);
   display: grid;

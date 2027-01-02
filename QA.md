@@ -1,29 +1,28 @@
-# Checklist-only update verification
+# Team page and responsive layout verification
 
 Repository: LashikaKapoor28/CodeUnityWebsite.
-Branch base: 3730f0a7e5e9cb24c24ae4c4f373aaff91fa7019, after the website-style revert.
-Original design reference: 7bb9744568323fb2a58b2d19e572162efbc559b7, before the custom redesign.
+Branch base: 7b4ee4de558bd2b1a75c699058021991bf3308ce, the original-design checklist update merged through PR #18.
 
-## Original design preserved
+## Team and About
 
-- Browser comparisons confirm identical body font, heading font/size/weight/color, homepage tagline gradient, primary-button fill/radius/shadow and footer colors to the pre-redesign version.
-- Team, Contact, Programs, Projects, Events, Sponsors and Testimonials stylesheets match the original design byte for byte.
-- Restored Programs, Projects, Sponsors and Testimonials markup/scripts to the pre-redesign versions, removing broken references to the deleted editorial stylesheet and custom fonts.
-- Original photos, testimonial quotes, program descriptions, project links, logos and deployment files are preserved.
-- Homepage CSS only adds the requested sponsorship announcement and its navigation positioning. Shared CSS changes only accommodate the new staff action and mobile-menu positioning.
+- Team is a standalone page linked from the primary navigation, footer and About mission section. About retains the mission, impact figures, contacts, contact form and FAQs.
+- Ten unique team cards cover Founders, Technology, Outreach and Social Media. Kabir Tiwari and Daze Zhang are both CTOs. Alfonso appears once, in Social Media.
+- Nissi Sanju and Lashika Kapoor use the two photographs supplied by the user. WebP copies preserve the supplied compositions; CSS displays them as circular portraits. The other eight people use a neutral grey person silhouette, as requested.
+- No portraits are fabricated, and no additional surname or location is inferred for Alfonso.
+- The old About `#team` bookmark redirects to Team. The legacy Contact page still redirects to About `#contact`.
+- Browser checks confirm the Team active-navigation state, About-to-Team link, mobile menu, Escape close, desktop-resize close and FAQ open/close behavior. Existing contact and application destinations are preserved.
 
-## Checklist behavior verified
+## Responsive layout
 
-- Navigation: Home, Programs, Projects, Sponsors, Events, Testimonials, About Us.
-- Homepage About Us action points to the merged About page.
-- Physical fabric announcement uses the requested MIT Beaver Works text and links to Sponsors.
-- Enroll Now and Join Now appear side by side on desktop and mobile, using the original application forms.
-- About reuses the original Team and Contact card layouts, includes mission and supplied impact figures, updates the roster with Kabir Tiwari and Daze Zhang as CTOs, and includes the personal emails, organization email and contact form.
-- Team and Contact legacy links lead to the corresponding About anchors.
-- Home, Programs, Projects, Sponsors, Events, Testimonials, About, Team and Contact were checked at widths 375, 768, 1200 and 1280px. No horizontal overflow, broken image sources or JavaScript errors.
-- The mobile menu aligns with the navigation while the announcement is visible and after scrolling. The menu order, adjacent application buttons, Escape close and About FAQ controls work.
-- JavaScript syntax and whitespace checks pass.
+- Playwright checked Home, Programs, Projects, Sponsors, Events, Testimonials, About, Team and Contact at 375, 768, 1360, 1440, 1920 and 2560px: 54 route/viewport combinations, with no horizontal overflow, broken image sources or JavaScript page errors.
+- Desktop brand, navigation and application actions do not overlap at 1360px or wider. Below that width the existing mobile navigation presentation is used.
+- Measured homepage content width is 1200px at 1440px, 1680px at 1920px and 1760px at 2560px. Root text is 16px through normal laptop sizes, 18px at 1920px and 20px at 2560px. Narrow reading sections retain a 48rem cap.
+- Team cards use one column at 375px, two at 768px and three at 1440px and above. Cards, portraits and page images grow with the wider layouts.
+- Visual review covered both supplied portraits, the grey placeholders, Social Media grouping, a phone Team viewport and the homepage at 2560px.
 
-## Source material still needed
+## Original design and checks
 
-Individual staff portraits were not present in the repository or supplied as original image files. Existing founder initials are preserved from the original design; no portraits are fabricated. Alfonso's surname and specific role remain unconfirmed.
+- Font families, font weights, original palette, gradients, borders, corner styles and shadows are preserved. Changes to shared and page-local CSS adjust dimensions and responsive behavior.
+- Existing program content, projects, testimonial quotes, photos, logos, sponsorship announcement and deployment configuration are preserved.
+- JavaScript syntax checks and `git diff --check` pass.
+- Desktop and mobile Lighthouse audits of Team each report 100 for Accessibility, Best Practices and SEO. Both also flag the existing footer social-link abbreviations for a visible-label/accessibility-name mismatch; that inherited footer markup is outside this change. These audits do not include performance scoring.
