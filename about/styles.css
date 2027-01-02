@@ -1,5 +1,4 @@
-/* Reuse the original Team and Contact designs without theme overrides. */
-#team,
+/* Contact information remains on About; the directory is on Team. */
 #contact {
   scroll-margin-top: 100px;
 }

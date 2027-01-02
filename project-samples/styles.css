@@ -1,7 +1,7 @@
 @import url("../shared/styles.css");
 
 .notice {
-  width: min(900px, 100%);
+  width: min(56.25rem, 100%);
   margin: 0 auto 40px;
   padding: 16px 20px;
   display: flex;
@@ -16,7 +16,7 @@
 }
 
 .project-list {
-  width: min(1080px, 100%);
+  width: min(var(--project-list-width), 100%);
   margin: 0 auto;
   display: grid;
   gap: 32px;

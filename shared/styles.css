@@ -11,8 +11,15 @@
   --shadow: 0 18px 45px rgb(15 23 42 / 0.1);
   --surface-tint: #f4f7ff;
   --focus-ring: #4f46e5;
-  --container-width: 1200px;
-  --section-space: 80px;
+  --container-width: clamp(1200px, calc(100vw - 240px), 1760px);
+  --reading-width: 48rem;
+  --feature-width: calc(var(--container-width) - 104px);
+  --project-list-width: calc(var(--container-width) - 120px);
+  --sponsor-width: calc(var(--container-width) - 160px);
+  --event-width: calc(var(--container-width) - 240px);
+  --hero-photo-height: clamp(460px, calc(30vw - 20px), 640px);
+  --feature-photo-height: calc(var(--hero-photo-height) - 60px);
+  --section-space: clamp(80px, 5vw, 112px);
   --radius-card: 20px;
   --shadow-card: 0 10px 30px rgb(15 23 42 / 0.07);
   --shadow-card-hover: 0 20px 48px rgb(15 23 42 / 0.12);
@@ -27,6 +34,7 @@
 }
 
 html {
+  font-size: clamp(16px, calc(10px + 0.4166667vw), 20px);
   scroll-behavior: smooth;
 }
 
@@ -137,7 +145,7 @@ input {
 }
 
 .nav-links {
-  gap: 26px;
+  gap: clamp(12px, 1.2vw, 26px);
 }
 
 .nav-actions {
@@ -290,7 +298,7 @@ main {
 }
 
 .narrow {
-  width: min(768px, 100%);
+  width: min(var(--reading-width), 100%);
 }
 
 .center {
@@ -391,7 +399,7 @@ h3 {
 }
 
 .section-heading {
-  width: min(760px, 100%);
+  width: min(47.5rem, 100%);
   margin: 0 auto;
   text-align: center;
 }
@@ -409,7 +417,7 @@ h3 {
 
 .grid {
   display: grid;
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 .grid.two {
@@ -452,7 +460,7 @@ h3 {
 }
 
 .card-pad {
-  padding: 32px;
+  padding: 2rem;
 }
 
 .involvement-card {
@@ -632,7 +640,7 @@ h3 {
   }
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1359px) {
   .nav-actions {
     display: none;
   }

@@ -40,6 +40,7 @@ The current project uses a mix of CSS custom properties and legacy page-local li
 
 - Primary: `Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`
 - No secondary or monospace family is used.
+- Root text scales with `clamp(16px, calc(10px + 0.4166667vw), 20px)`: 16px on phones and normal laptops, 18px at 1920px, and 20px on wider monitors. Existing rem-based type scales proportionally; font families, weights and colors remain unchanged.
 
 ### Scale
 
@@ -59,9 +60,11 @@ Below 560px, the home title caps at `3.4rem`, interior page titles at `2.5rem`, 
 ## 4. Spacing & Layout
 
 - Base unit: 4px.
-- Maximum content width: `--container-width`, 1200px with 24px gutters, reduced to 20px below 560px.
-- Narrow content width: 768px.
-- Primary section spacing: `--section-space`, 80px; tight sections: 56px; responsive sections: 56px below 820px.
+- Maximum content width: `--container-width`, `clamp(1200px, calc(100vw - 240px), 1760px)`, with the existing 24px gutters, reduced to 20px below 560px. This keeps the 1200px laptop layout and grows to 1680px at 1920px and 1760px on wider monitors.
+- Narrow reading width: `--reading-width`, 48rem (768px at the standard root size).
+- Secondary content caps derive from the container: `--feature-width` subtracts 104px, `--project-list-width` subtracts 120px, `--sponsor-width` subtracts 160px and `--event-width` subtracts 240px. Paragraph widths use rem or ch limits to remain readable.
+- Homepage media: `--hero-photo-height`, `clamp(460px, calc(30vw - 20px), 640px)`; feature media uses `--feature-photo-height`, 60px shorter. The existing 320px/400px phone/tablet media treatments remain available.
+- Primary section spacing: `--section-space`, `clamp(80px, 5vw, 112px)`; tight sections: 56px; responsive sections: 56px below 820px. Standard card padding is 2rem and grid gaps are 1.5rem, preserving their laptop sizes while scaling on wide monitors.
 - Shared spacing steps in active use: 8px, 12px, 16px, 20px, 24px, 32px, 40px, 48px, 56px, 64px, 72px, 80px, 96px, 104px, and 112px.
 - Shared grids use two, three, or four equal columns and collapse to one column below 820px. Grid children stretch to equal height unless content explicitly requires otherwise.
 - Project cards use a 2:3 image/content split and collapse below 760px.
@@ -71,7 +74,7 @@ Below 560px, the home title caps at `3.4rem`, interior page titles at `2.5rem`, 
 ### Navigation and Footer
 
 - **Structure:** Injected by `shared/layout.js` on every page.
-- **Order:** Home, Programs, Projects, Sponsors, Events, Testimonials, About Us; Enroll Now and Join Now actions side by side.
+- **Order:** Home, Programs, Projects, Sponsors, Events, Testimonials, About Us, Team; Enroll Now and Join Now actions side by side.
 - **Variants:** Desktop navigation and mobile disclosure menu; the enrollment action remains available inside the mobile menu.
 - **States:** Default, scrolled, current-page, hover, menu open, pressed, and keyboard focus.
 - **Accessibility:** Semantic navigation, labelled mobile control, and `aria-expanded` state.
@@ -81,9 +84,11 @@ Below 560px, the home title caps at `3.4rem`, interior page titles at `2.5rem`, 
 
 - Keep the original typography, indigo/teal palette, page layouts, photos, corners, and shadows. The Clean-inspired redesign is not part of this update.
 - Home has a physical fabric sponsorship banner with live accessible announcement text linked to Sponsors. The original fixed navigation follows the banner and returns to the viewport top after it scrolls away.
-- The About page reuses the original Team and Contact card layouts and styles, adds the mission and supplied impact figures, and shows the updated roster and organization email.
-- Legacy Team and Contact pages redirect to the appropriate About anchors.
-- Navigation switches to its existing mobile presentation below 1200px to accommodate the additional staff action.
+- About contains the mission, supplied impact figures, contact information and FAQs, with a link to the standalone Team page.
+- Team contains the founders, technology, outreach and social media groups, with Alfonso assigned to Social Media. Each person uses the existing person-card styling, a circular portrait at `clamp(128px, 9vw, 176px)`, their name and roles. Nissi and Lashika use their supplied photographs; everyone else uses a neutral grey person silhouette in the existing slate palette. Do not fabricate portraits or use initials for missing team photos.
+- Team cards have one column on phones, two from 600px, and three from 1000px. Headings, surface color, borders, corner rounding and shadows use the original design.
+- Legacy About `#team` bookmarks go to the standalone Team page; Contact continues to link to About's contact section.
+- Navigation switches to its existing mobile presentation below 1360px to accommodate the standalone Team link and adjacent enrollment/staff actions. Desktop navigation gaps use a bounded 12–26px range.
 
 ### Button
 
