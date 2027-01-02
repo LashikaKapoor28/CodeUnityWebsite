@@ -47,18 +47,23 @@ const teamGroups = [
   },
   { title: "Team", members: [{ name: "Alfonso", role: "", photo: "" }] },
 ];
+
 const directory = document.querySelector("[data-team-directory]");
-if (directory)
+if (directory) {
   for (const group of teamGroups) {
     const section = document.createElement("section");
     section.className = "team-group";
+
     const title = document.createElement("h3");
     title.textContent = group.title;
+
     const members = document.createElement("div");
     members.className = "team-members";
+
     for (const member of group.members) {
       const article = document.createElement("article");
       article.className = "team-member";
+
       if (member.photo) {
         const photo = document.createElement("img");
         photo.src = member.photo;
@@ -68,16 +73,21 @@ if (directory)
         photo.loading = "lazy";
         article.append(photo);
       }
+
       const name = document.createElement("h4");
       name.textContent = member.name;
       article.append(name);
+
       if (member.role) {
         const role = document.createElement("p");
         role.textContent = member.role;
         article.append(role);
       }
+
       members.append(article);
     }
+
     section.append(title, members);
     directory.append(section);
   }
+}
