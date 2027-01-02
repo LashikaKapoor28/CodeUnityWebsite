@@ -36,6 +36,9 @@ const menuButton = document.querySelector("[data-menu-toggle]");
 const menu = document.querySelector("[data-menu]");
 const main = document.querySelector("main");
 if (main) main.id = "main-content";
+function updateNavState() {
+  nav?.classList.toggle("is-scrolled", window.scrollY > 20);
+}
 function closeMenu(restoreFocus = false) {
   document.body.classList.remove("menu-open");
   nav?.classList.remove("menu-active");
@@ -87,6 +90,25 @@ document.addEventListener("keydown", (event) => {
     first.focus();
   }
 });
+window.addEventListener("scroll", updateNavState, { passive: true });
+updateNavState();
+closeMenu();
 window.matchMedia("(min-width:1200px)").addEventListener("change", (event) => {
   if (event.matches) closeMenu();
 });
+
+const revealItems = document.querySelectorAll(".reveal");
+if (revealItems.length) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.14 },
+  );
+  revealItems.forEach((item) => revealObserver.observe(item));
+}
