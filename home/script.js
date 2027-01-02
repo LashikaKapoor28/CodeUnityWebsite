@@ -4,7 +4,7 @@ const featuredStories = testimonialTools?.stories.slice(0, 3) || [];
 const rotationImages = [
   "../content/image/Who_we_are.jpg",
   "../content/image/IMG_6745%20-%20Megha%20Thakkar%20(2).jpeg",
-  "../content/image/20260825_102226%20-%20Aishwarya%20Ramakrishnan%20(1).jpg",
+  "../content/image/20260825_102226%20-%20Aishwarya%20Ramakrishnan%20(1).jpg"
 ];
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -28,6 +28,11 @@ function createHomeTestimonial(story) {
   const card = document.createElement("section");
   card.className = `card testimonial-card testimonial-card--${story.accent} reveal`;
 
+  const mark = document.createElement("div");
+  mark.className = "testimonial-mark";
+  mark.setAttribute("aria-hidden", "true");
+  mark.textContent = "“";
+
   const quote = document.createElement("blockquote");
   quote.textContent = story.quote;
 
@@ -43,16 +48,14 @@ function createHomeTestimonial(story) {
   details.append(name, program);
   person.append(details);
 
-  card.append(quote, person);
+  card.append(mark, quote, person);
   return card;
 }
 
 if (testimonialGrid) {
   if (featuredStories.length) {
     const fragment = document.createDocumentFragment();
-    featuredStories.forEach((story) =>
-      fragment.append(createHomeTestimonial(story)),
-    );
+    featuredStories.forEach((story) => fragment.append(createHomeTestimonial(story)));
     testimonialGrid.append(fragment);
   } else {
     const emptyState = document.createElement("p");
