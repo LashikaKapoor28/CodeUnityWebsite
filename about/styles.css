@@ -1,0 +1,5 @@
+/* Reuse the original Team and Contact designs without theme overrides. */
+#team,
+#contact {
+  scroll-margin-top: 100px;
+}

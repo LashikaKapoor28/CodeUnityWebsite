@@ -6,11 +6,10 @@ const pages = [
   ["home", "Home", `${depth}home/index.html`],
   ["programs", "Programs", `${depth}programs/index.html`],
   ["project-samples", "Projects", `${depth}project-samples/index.html`],
-  ["testimonials", "Testimonials", `${depth}testimonials/index.html`],
-  ["events", "Events", `${depth}events/index.html`],
   ["sponsors", "Sponsors", `${depth}sponsors/index.html`],
-  ["team", "Team", `${depth}team/index.html`],
-  ["contact", "Contact", `${depth}contact/index.html`],
+  ["events", "Events", `${depth}events/index.html`],
+  ["testimonials", "Testimonials", `${depth}testimonials/index.html`],
+  ["about", "About Us", `${depth}about/index.html`],
 ];
 
 const brandMark = `
@@ -19,20 +18,24 @@ const brandMark = `
 
 if (topShell) {
   topShell.innerHTML = `
-    <nav class="site-nav" data-site-nav>
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
       <div class="nav-inner">
         <a class="brand" href="${depth}index.html" aria-label="CodeUnity home">
           ${brandMark}
           <span>CodeUnity</span>
         </a>
-        <div class="nav-links" data-menu>
+        <div class="nav-links" data-menu id="navigation-menu">
           ${pages.map(([id, label, href]) => `<a href="${href}" data-page-link="${id}">${label}</a>`).join("")}
-          <a class="button primary nav-mobile-cta" href="https://forms.gle/LGbbzjfVSJiERgML7" target="_blank" rel="noreferrer">Enroll Now</a>
+          <div class="nav-mobile-actions">
+            <a class="button primary" href="https://forms.gle/LGbbzjfVSJiERgML7" target="_blank" rel="noopener noreferrer">Enroll Now</a>
+            <a class="button outline" href="https://forms.gle/i4YVVrik8Y7SeXNp6" target="_blank" rel="noopener noreferrer" aria-label="Join Now — staff application">Join Now</a>
+          </div>
         </div>
         <div class="nav-actions">
           <a class="button primary" href="https://forms.gle/LGbbzjfVSJiERgML7" target="_blank" rel="noreferrer">Enroll Now</a>
+          <a class="button outline" href="https://forms.gle/i4YVVrik8Y7SeXNp6" target="_blank" rel="noopener noreferrer" aria-label="Join Now — staff application">Join Now</a>
         </div>
-        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation menu"></button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-controls="navigation-menu" aria-expanded="false" aria-label="Open navigation menu"></button>
       </div>
     </nav>
   `;
@@ -66,6 +69,7 @@ if (bottomShell) {
               <li><a href="${depth}testimonials/index.html">Student Message Board</a></li>
               <li><a href="${depth}events/index.html">Events</a></li>
               <li><a href="${depth}sponsors/index.html">Sponsors</a></li>
+              <li><a href="${depth}about/index.html">About Us</a></li>
               <li><a href="https://forms.gle/LGbbzjfVSJiERgML7" target="_blank" rel="noreferrer">Student Enrollment</a></li>
             </ul>
           </section>
@@ -85,6 +89,7 @@ if (bottomShell) {
           <section>
             <h2>Contact Us</h2>
             <ul>
+              <li><a href="mailto:codeunity.contact@gmail.com">codeunity.contact@gmail.com</a></li>
               <li><a href="mailto:lashika.codeunity@gmail.com">lashika.codeunity@gmail.com</a></li>
               <li><a href="mailto:saanvi.codeunity@gmail.com">saanvi.codeunity@gmail.com</a></li>
               <li><a href="mailto:sneha.codeunity@gmail.com">sneha.codeunity@gmail.com</a></li>
@@ -118,6 +123,7 @@ function closeMenu() {
   document.body.classList.remove("menu-open");
   nav?.classList.remove("menu-active");
   menu?.classList.remove("open");
+  menu?.style.removeProperty("max-height");
   menuButton?.setAttribute("aria-expanded", "false");
   menuButton?.setAttribute("aria-label", "Open navigation menu");
   if (menuButton) {
@@ -126,6 +132,10 @@ function closeMenu() {
 }
 
 function openMenu() {
+  if (menu && nav) {
+    const menuTop = nav.getBoundingClientRect().bottom;
+    menu.style.maxHeight = `calc(100dvh - ${menuTop}px)`;
+  }
   document.body.classList.add("menu-open");
   nav?.classList.add("menu-active");
   menu?.classList.add("open");
@@ -138,6 +148,7 @@ function openMenu() {
 
 document.querySelectorAll("[data-page-link]").forEach((link) => {
   link.classList.toggle("active", link.dataset.pageLink === pageName);
+  if (link.dataset.pageLink === pageName) link.setAttribute("aria-current", "page");
 });
 
 menuButton?.addEventListener("click", () => {

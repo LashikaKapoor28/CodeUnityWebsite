@@ -1,5 +1,8 @@
 (function () {
   const allowedAccents = new Set(["indigo", "teal", "sky"]);
+  const websiteIcon = document.currentScript?.src
+    ? new URL("logo-transparent.png", document.currentScript.src).href
+    : "../shared/logo-transparent.png";
   const rawStories = Array.isArray(window.CODEUNITY_TESTIMONIALS)
     ? window.CODEUNITY_TESTIMONIALS
     : [];
@@ -10,9 +13,7 @@
 
   function normalizeStory(story, index) {
     if (!story || typeof story !== "object") {
-      console.warn(
-        `Testimonial ${index + 1} was skipped because it is not an object.`,
-      );
+      console.warn(`Testimonial ${index + 1} was skipped because it is not an object.`);
       return null;
     }
 
@@ -23,12 +24,12 @@
       image: cleanText(story.image),
       imageAlt: cleanText(story.imageAlt),
       accent: allowedAccents.has(story.accent) ? story.accent : "indigo",
-      featured: story.featured === true,
+      featured: story.featured === true
     };
 
     if (!normalized.name || !normalized.program || !normalized.quote) {
       console.warn(
-        `Testimonial ${index + 1} was skipped. name, program, and quote are required.`,
+        `Testimonial ${index + 1} was skipped. name, program, and quote are required.`
       );
       return null;
     }
@@ -38,15 +39,14 @@
 
   const stories = rawStories.map(normalizeStory).filter(Boolean);
 
-  function createAvatar(story, className) {
-    if (!story.image) return document.createDocumentFragment();
+  function createAvatar(_story, className) {
     const avatar = document.createElement("img");
     avatar.className = className;
-    avatar.src = story.image;
-    avatar.alt = story.imageAlt || story.name;
+    avatar.src = websiteIcon;
+    avatar.alt = "";
     avatar.width = 48;
     avatar.height = 48;
-    avatar.loading = "lazy";
+    avatar.setAttribute("aria-hidden", "true");
     return avatar;
   }
 
@@ -70,6 +70,6 @@
   window.CodeUnityTestimonials = Object.freeze({
     stories,
     createAvatar,
-    createPhoto,
+    createPhoto
   });
 })();

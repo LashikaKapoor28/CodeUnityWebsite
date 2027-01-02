@@ -255,6 +255,10 @@ input {
   display: none;
 }
 
+.nav-mobile-actions {
+  display: none;
+}
+
 .menu-toggle {
   display: none;
   width: 42px;
@@ -628,7 +632,7 @@ h3 {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1199px) {
   .nav-actions {
     display: none;
   }
@@ -640,8 +644,8 @@ h3 {
   }
 
   .nav-links {
-    position: fixed;
-    inset: 80px 0 auto;
+    position: absolute;
+    inset: 100% 0 auto;
     display: none;
     max-height: calc(100dvh - 80px);
     overflow-y: auto;
@@ -678,6 +682,18 @@ h3 {
     display: inline-flex;
     margin-top: 8px;
     color: white;
+  }
+
+  .nav-mobile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .nav-mobile-actions .button {
+    flex: 1;
+    padding: 9px 16px;
+    font-size: 0.92rem;
   }
 }
 
