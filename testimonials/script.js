@@ -61,7 +61,7 @@ function createPhotoLightbox() {
       document.body.classList.add("story-lightbox-open");
       dialog.showModal();
       closeButton.focus();
-    },
+    }
   };
 }
 
@@ -85,16 +85,12 @@ function createStoryCard(story) {
     };
 
     const sourceImage = photo.querySelector("img");
-    sourceImage.addEventListener(
-      "error",
-      () => {
-        card.classList.remove("story-card--zoomable");
-        card.removeAttribute("tabindex");
-        card.removeAttribute("role");
-        card.removeAttribute("aria-label");
-      },
-      { once: true },
-    );
+    sourceImage.addEventListener("error", () => {
+      card.classList.remove("story-card--zoomable");
+      card.removeAttribute("tabindex");
+      card.removeAttribute("role");
+      card.removeAttribute("aria-label");
+    }, { once: true });
 
     card.addEventListener("click", openPhoto);
     card.addEventListener("keydown", (event) => {
@@ -111,6 +107,11 @@ function createStoryCard(story) {
   const content = document.createElement("div");
   content.className = "story-content";
 
+  const mark = document.createElement("span");
+  mark.className = "story-mark";
+  mark.setAttribute("aria-hidden", "true");
+  mark.textContent = "“";
+
   const quote = document.createElement("blockquote");
   quote.textContent = story.quote;
 
@@ -126,7 +127,7 @@ function createStoryCard(story) {
   details.append(name, program);
   person.append(details);
 
-  content.append(quote, person);
+  content.append(mark, quote, person);
   card.append(content);
   return card;
 }
@@ -139,8 +140,7 @@ if (collage) {
   } else {
     const emptyState = document.createElement("div");
     emptyState.className = "story-empty card center";
-    emptyState.innerHTML =
-      "<h3>More student messages are on the way.</h3><p>Please check back soon.</p>";
+    emptyState.innerHTML = "<h3>More student messages are on the way.</h3><p>Please check back soon.</p>";
     collage.append(emptyState);
   }
 }
